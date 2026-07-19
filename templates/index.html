@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Doc Saludable</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="manifest" href="/static/manifest.json">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-top">
+            <h1>🫀 Doc Saludable</h1>
+            <button class="btn-history" id="btn-history" onclick="openHistoryModal()">📋 Historial</button>
+        </div>
+        <p class="date-display" id="currentDate"></p>
+    </header>
+
+    <main class="dashboard">
+        <!-- 1. Monitor de CPAP -->
+        <section class="module" id="cpap-module">
+            <div class="module-header">
+                <span class="icon">💨</span>
+                <h2>Monitor de CPAP</h2>
+            </div>
+            <p class="module-desc">¿Usó la máscara durante la noche?</p>
+            <div class="cpap-controls">
+                <button class="btn-yes" id="cpap-yes" onclick="setCPAP(true)">✅ SÍ, usé CPAP</button>
+                <button class="btn-no" id="cpap-no" onclick="setCPAP(false)">❌ NO la usé</button>
+            </div>
+            <div class="cpap-hours" id="cpap-hours-section" style="display:none;">
+                <p>¿Cuántas horas?</p>
+                <div class="hours-display">
+                    <span id="hours-value">4</span>
+                    <span>horas</span>
+                </div>
+                <input type="range" min="0" max="12" step="0.5" value="4" id="hours-slider" onchange="updateHoursDisplay()">
+                <button class="btn-save" onclick="saveCPAP()">💾 Guardar registro</button>
+            </div>
+            <div class="status-box" id="cpap-status">
+                <p>Aún no registrado hoy</p>
+            </div>
+        </section>
+
+        <!-- 2. Diario de Signos Vitales y Glucosa -->
+        <section class="module" id="vitals-module">
+            <div class="module-header">
+                <span class="icon">🩺</span>
+                <h2>Signos Vitales y Glucosa</h2>
+            </div>
+            <div class="vitals-grid">
+                <div class="vital-input" id="vi-systolic">
+                    <label>Presión Sistólica (mmHg) <span class="vital-goal">Meta: &lt;120</span></label>
+                    <div class="number-input">
+                        <button class="num-btn" onclick="adjustValue('systolic', -1)">−</button>
+                        <input type="number" id="systolic" value="120" readonly>
+                        <button class="num-btn" onclick="adjustValue('systolic', 1)">+</button>
+                        <span class="vital-dot" id="dot-systolic"></span>
+                    </div>
+                </div>
+                <div class="vital-input" id="vi-diastolic">
+                    <label>Presión Diastólica (mmHg) <span class="vital-goal">Meta: &lt;70</span></label>
+                    <div class="number-input">
+                        <button class="num-btn" onclick="adjustValue('diastolic', -1)">−</button>
+                        <input type="number" id="diastolic" value="70" readonly>
+                        <button class="num-btn" onclick="adjustValue('diastolic', 1)">+</button>
+                        <span class="vital-dot" id="dot-diastolic"></span>
+                    </div>
+                </div>
+                <div class="vital-input" id="vi-heart_rate">
+                    <label>Frecuencia Cardíaca (lpm) <span class="vital-goal">Meta: 60–100</span></label>
+                    <div class="number-input">
+                        <button class="num-btn" onclick="adjustValue('heart_rate', -1)">−</button>
+                        <input type="number" id="heart_rate" value="72" readonly>
+                        <button class="num-btn" onclick="adjustValue('heart_rate', 1)">+</button>
+                        <span class="vital-dot" id="dot-heart_rate"></span>
+                    </div>
+                </div>
+                <div class="vital-input" id="vi-glucose_pre">
+                    <label>Glucosa Preprandial (mg/dL) <span class="vital-goal">Meta: &lt;100</span></label>
+                    <div class="number-input">
+                        <button class="num-btn" onclick="adjustValue('glucose_pre', -1)">−</button>
+                        <input type="number" id="glucose_pre" value="100" readonly>
+                        <button class="num-btn" onclick="adjustValue('glucose_pre', 1)">+</button>
+                        <span class="vital-dot" id="dot-glucose_pre"></span>
+                    </div>
+                </div>
+                <div class="vital-input" id="vi-glucose_post">
+                    <label>Glucosa Postprandial (mg/dL) <span class="vital-goal">Meta: &lt;180</span></label>
+                    <div class="number-input">
+                        <button class="num-btn" onclick="adjustValue('glucose_post', -1)">−</button>
+                        <input type="number" id="glucose_post" value="140" readonly>
+                        <button class="num-btn" onclick="adjustValue('glucose_post', 1)">+</button>
+                        <span class="vital-dot" id="dot-glucose_post"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="alert-box" id="vitals-alert" style="display:none;">
+                ⚠️ <span id="alert-message"></span>
+            </div>
+            <div class="vitals-ok-box" id="vitals-ok-box" style="display:none;">
+                ✅ <span id="vitals-ok-message"></span>
+            </div>
+            <button class="btn-save" onclick="saveVitals()">💾 Guardar signos vitales</button>
+            <div class="status-box" id="vitals-status" style="display:none;"></div>
+            <div class="history-list" id="vitals-history"></div>
+        </section>
+
+        <!-- Módulo de Tendencias y Gráficas -->
+        <section class="module" id="trends-module">
+            <div class="module-header" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span class="icon">📈</span>
+                    <h2>Tendencias Recientes</h2>
+                </div>
+                <div class="trends-tabs" style="display:flex; gap:6px;">
+                    <button class="trend-tab-btn active" id="btn-trend-vitals" onclick="switchTrendTab('vitals')">🩺 Presión y Pulso</button>
+                    <button class="trend-tab-btn" id="btn-trend-glucose" onclick="switchTrendTab('glucose')">🩸 Glucosa</button>
+                </div>
+            </div>
+            <div class="trends-container" style="margin-top:16px;">
+                <div id="trend-vitals-panel" class="trend-panel">
+                    <canvas id="vitalsChart" style="width: 100%; height: 260px;"></canvas>
+                </div>
+                <div id="trend-glucose-panel" class="trend-panel" style="display:none;">
+                    <canvas id="glucoseChart" style="width: 100%; height: 260px;"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Gestor de Medicamentos -->
+        <section class="module" id="meds-module">
+            <div class="module-header" style="display:flex; align-items:center; justify-content:space-between;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span class="icon">💊</span>
+                    <h2>Mis Medicamentos</h2>
+                </div>
+                <button class="btn-test-alarm" onclick="testAlarmSound()" title="Probar sonido y notificaciones">🔊 Probar Alarma</button>
+            </div>
+            <div id="notification-warning" style="display:none; background:#fff3cd; border:2px solid #ffeeba; color:#856404; padding:12px; border-radius:8px; margin-bottom:12px; font-size:0.95rem; text-align:center; font-weight:600;">
+                ⚠️ Las alertas del sistema están desactivadas. 
+                <button onclick="requestNotificationPermission()" style="background:#856404; color:white; border:none; padding:4px 10px; border-radius:6px; font-weight:bold; cursor:pointer; margin-left:8px; font-size:0.9rem;">Habilitar Alertas</button>
+            </div>
+            <div class="meds-list" id="meds-list"></div>
+            <div class="status-box" id="meds-empower" style="display:none;"></div>
+        </section>
+
+        <!-- 4. Rastreador de Nutrición y Proteína -->
+        <section class="module" id="nutrition-module">
+            <div class="module-header">
+                <span class="icon">🍳</span>
+                <h2>Nutrición y Proteína</h2>
+            </div>
+
+            <!-- Proteína: resumen diario -->
+            <div class="protein-summary-card">
+                <div class="protein-summary-header">
+                    <span>🥩 Proteína del día</span>
+                    <button class="btn-open-protein" id="btn-open-protein" onclick="openProteinModal()">＋ Registrar alimento</button>
+                </div>
+                <div class="protein-progress-wrap">
+                    <div class="progress-bar">
+                        <div class="progress-fill protein-fill" id="protein-grams-bar" style="width:0%"></div>
+                    </div>
+                    <span class="protein-grams-label" id="protein-grams-label">0 / 60 g</span>
+                </div>
+                <div class="protein-entries-list" id="protein-entries-list"></div>
+            </div>
+
+            <!-- Aceite de Oliva -->
+            <div class="nutrition-tracker">
+                <div class="tracker-item">
+                    <p>Aceite de Oliva (cucharadas)</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill olive" id="olive-bar" style="width:0%"></div>
+                    </div>
+                    <div class="tracker-buttons">
+                        <button onclick="adjustNutrition('olive', -1)">−</button>
+                        <span id="olive-count">0 / 2</span>
+                        <button onclick="adjustNutrition('olive', 1)">+</button>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-save" onclick="saveNutrition()">💾 Guardar aceite de oliva</button>
+            <div class="status-box" id="nutrition-status" style="display:none;"></div>
+        </section>
+
+        <!-- 5. Registro de Propósito y Logros -->
+        <section class="module" id="purpose-module">
+            <div class="module-header">
+                <span class="icon">🌟</span>
+                <h2>Propósito y Logros</h2>
+            </div>
+            <p class="module-desc">¿Qué actividad significativa realizó hoy?</p>
+            <div class="purpose-options">
+                <button class="purpose-btn" onclick="selectPurpose(this, 'Lectura')">📚 Lectura</button>
+                <button class="purpose-btn" onclick="selectPurpose(this, 'Llamada familiar')">📞 Llamada familiar</button>
+                <button class="purpose-btn" onclick="selectPurpose(this, 'Caminata')">🚶 Caminata</button>
+                <button class="purpose-btn" onclick="selectPurpose(this, 'Juegos mentales')">🧩 Juegos mentales</button>
+                <button class="purpose-btn" onclick="selectPurpose(this, 'Hobby/Oficio')">🎨 Hobby/Oficio</button>
+                <button class="purpose-btn" onclick="selectPurpose(this, 'Visita social')">👥 Visita social</button>
+            </div>
+            <textarea id="purpose-notes" placeholder="Escriba aquí cualquier otra actividad o nota importante..."></textarea>
+            <button class="btn-save" onclick="savePurpose()">💾 Guardar logro</button>
+            <div class="status-box" id="purpose-status"></div>
+        </section>
+
+        <!-- 6. Contactos Seguros -->
+        <section class="module" id="contacts-module">
+            <div class="module-header">
+                <span class="icon">👥</span>
+                <h2>Red de Apoyo</h2>
+            </div>
+            <p class="module-desc">Contactos de confianza. Un toque para llamar.</p>
+            <div class="contacts-grid">
+                <!-- ✏️ Edita el href="tel:+52XXXXXXXXXX" con el número real de cada contacto -->
+                <a href="tel:+527621064044" class="contact-btn">
+                    <span class="contact-avatar">👨‍👧</span>
+                    <span class="contact-name">Wicho Morricho</span>
+                    <span class="contact-rel">Hijo</span>
+                </a>
+                <a href="tel:+527626236163" class="contact-btn">
+                    <span class="contact-avatar">👨‍👦</span>
+                    <span class="contact-name">Juliano</span>
+                    <span class="contact-rel">Familiar</span>
+                </a>
+                <a href="tel:+525584629752" class="contact-btn">
+                    <span class="contact-avatar">👨‍⚕️</span>
+                    <span class="contact-name">Masas</span>
+                    <span class="contact-rel">Médico</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 7. Botón de Alerta Médica (S.O.S) -->
+        <section class="module emergency-section" id="emergency-module">
+            <div class="module-header">
+                <span class="icon">🚨</span>
+                <h2>Alerta Médica</h2>
+            </div>
+            <div class="emergency-info">
+                <p><strong>Si siente cualquiera de estas señales, actúe YA:</strong></p>
+                <ul>
+                    <li>🔴 Dolor de pecho opresivo en reposo</li>
+                    <li>🔴 Falta de aire repentina sin esfuerzo</li>
+                    <li>🔴 Palpitaciones intensas sin causa aparente</li>
+                    <li>🔴 Sensación de desmayo o mareo grave</li>
+                </ul>
+            </div>
+            <div class="emergency-buttons">
+                <a href="tel:911" class="btn-emergency">🚨 LLAMAR URGENCIAS (911)</a>
+                <a href="tel:+527621064044" class="btn-family">📞 LLAMAR A WICHO MORRICHO</a>
+            </div>
+            <button class="btn-save btn-small" onclick="logEmergency()">📋 Registrar alerta</button>
+        </section>
+    </main>
+
+    <!-- Botón S.O.S siempre visible -->
+    <div class="sos-fab" onclick="scrollToEmergency()">
+        <span>🚨</span>
+        <span>S.O.S</span>
+    </div>
+
+    <!-- ============ MODAL PROTEÍNA ============ -->
+    <div class="modal-overlay" id="protein-modal" style="display:none;" onclick="closeProteinModalOutside(event)">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>🥩 Registrar Proteína</h2>
+                <button class="modal-close" onclick="closeProteinModal()">✕</button>
+            </div>
+
+            <!-- Total actual -->
+            <div class="modal-total-bar">
+                <span id="modal-total-label">Total hoy: <strong id="modal-total-grams">0</strong> g / 60 g</span>
+                <div class="progress-bar">
+                    <div class="progress-fill protein-fill" id="modal-total-progress" style="width:0%"></div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="modal-tabs">
+                <button class="modal-tab active" id="tab-foods" onclick="switchTab('foods')">📋 Alimentos</button>
+                <button class="modal-tab" id="tab-manual" onclick="switchTab('manual')">✏️ Manual / Batido</button>
+            </div>
+
+            <!-- Tab: Alimentos -->
+            <div id="panel-foods">
+                <p class="modal-hint">Toca un alimento para añadir una porción:</p>
+                <div class="food-category" id="cat-Huevo">
+                    <h3 class="cat-title">🥚 Huevo</h3>
+                    <div class="food-grid" id="grid-Huevo"></div>
+                </div>
+                <div class="food-category" id="cat-Pescados">
+                    <h3 class="cat-title">🐟 Pescados y Mariscos</h3>
+                    <div class="food-grid" id="grid-Pescados"></div>
+                </div>
+                <div class="food-category" id="cat-Aves">
+                    <h3 class="cat-title">🍗 Aves</h3>
+                    <div class="food-grid" id="grid-Aves"></div>
+                </div>
+                <div class="food-category" id="cat-Vegetal">
+                    <h3 class="cat-title">🌿 Proteína Vegetal</h3>
+                    <div class="food-grid" id="grid-Vegetal"></div>
+                </div>
+                <div class="food-category" id="cat-Granos">
+                    <h3 class="cat-title">🌾 Granos y Semillas</h3>
+                    <div class="food-grid" id="grid-Granos"></div>
+                </div>
+            </div>
+
+            <!-- Tab: Manual / Batido -->
+            <div id="panel-manual" style="display:none;">
+                <p class="modal-hint">¿Tomó un batido de proteína u otro alimento no listado?</p>
+                <div class="manual-form">
+                    <label for="manual-food-name">Nombre del alimento</label>
+                    <input type="text" id="manual-food-name" placeholder="Ej: Batido Whey, Atún, etc.">
+                    <label for="manual-grams">Gramos de proteína</label>
+                    <div class="number-input">
+                        <button class="num-btn" onclick="adjustManual(-5)">−</button>
+                        <input type="number" id="manual-grams" value="20" min="1" max="200">
+                        <button class="num-btn" onclick="adjustManual(5)">+</button>
+                    </div>
+                    <button class="btn-save" onclick="addManualProtein()" style="margin-top:16px;">✅ Añadir al registro</button>
+                </div>
+            </div>
+
+            <!-- Registro del día -->
+            <div class="modal-log-section">
+                <h3>📋 Registro de hoy</h3>
+                <div id="modal-entries-list"><p style="color:#888;text-align:center;">Sin registros aún</p></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+
+    <!-- ============ MODAL HISTORIAL ============ -->
+    <div class="modal-overlay" id="history-modal" style="display:none;" onclick="closeHistoryModalOutside(event)">
+        <div class="modal-box history-modal-box">
+            <div class="modal-header">
+                <h2>📋 Historial Médico</h2>
+                <button class="modal-close" onclick="closeHistoryModal()">✕</button>
+            </div>
+
+            <!-- Selector de fecha -->
+            <div class="history-date-bar">
+                <div class="history-date-controls">
+                    <button class="hist-nav" onclick="changeHistoryDate(-1)">◄</button>
+                    <input type="date" id="history-date-input" onchange="loadHistoryForDate()">
+                    <button class="hist-nav" onclick="changeHistoryDate(1)">►</button>
+                </div>
+                <select id="history-dates-select" onchange="selectHistoryDate(this.value)">
+                    <option value="">-- Fechas con registros --</option>
+                </select>
+            </div>
+
+            <!-- Contenido del historial -->
+            <div id="history-content">
+                <p style="color:#aaa;text-align:center;padding:40px 0;">
+                    Seleccione una fecha para ver el resumen del día.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ALARMA DE MEDICAMENTOS ============ -->
+    <div id="alarm-overlay" class="alarm-overlay" style="display: none;">
+        <div class="alarm-content">
+            <div class="alarm-bell">🔔</div>
+            <h2 class="alarm-title">¡HORA DE MEDICAMENTOS!</h2>
+            <p class="alarm-subtitle" id="alarm-time-tag">Mañana (8:00 AM)</p>
+            <div class="alarm-meds-box">
+                <p>Medicamentos programados:</p>
+                <ul id="alarm-meds-list">
+                    <!-- Dinámico -->
+                </ul>
+            </div>
+            <button class="btn-dismiss-alarm" onclick="dismissAlarm()">✅ ENTENDIDO / APAGAR ALARMA</button>
+        </div>
+    </div>
+
+</body>
+</html>
