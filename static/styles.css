@@ -21,7 +21,7 @@ html, body {
     margin: 0;
     padding: 0;
     font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
-    font-size: 20px;
+    font-size: 16px;
     line-height: 1.6;
     background: var(--bg);
     color: var(--text);
@@ -760,7 +760,7 @@ textarea {
 
 /* Responsive */
 @media (max-width: 480px) {
-    html, body { font-size: 18px; }
+    html, body { font-size: 14px; }
     .app-header h1 { font-size: 1.8rem; }
     .purpose-options { grid-template-columns: 1fr; }
     .cpap-controls { flex-direction: column; }
