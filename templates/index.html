@@ -49,53 +49,86 @@
                 <span class="icon">🩺</span>
                 <h2>Signos Vitales y Glucosa</h2>
             </div>
-            <div class="vitals-grid">
-                <div class="vital-input" id="vi-systolic">
-                    <label>Presión Sistólica (mmHg) <span class="vital-goal">Meta: &lt;120</span></label>
-                    <div class="number-input">
-                        <button class="num-btn" onclick="adjustValue('systolic', -1)">−</button>
-                        <input type="number" id="systolic" value="120" readonly>
-                        <button class="num-btn" onclick="adjustValue('systolic', 1)">+</button>
+
+            <div class="vitals-simple-list">
+
+                <div class="vs-row" id="vi-systolic">
+                    <div class="vs-label">
+                        <span class="vs-icon" style="background:#ffebee;color:#c62828">❤️</span>
+                        <div>
+                            <div class="vs-name">Presión Sistólica</div>
+                            <div class="vs-goal">Meta: &lt;120 mmHg</div>
+                        </div>
+                    </div>
+                    <div class="vs-input-wrap">
+                        <input type="number" id="systolic" class="vs-input" value="120"
+                               inputmode="numeric" oninput="checkVitalsAlert()" placeholder="--">
                         <span class="vital-dot" id="dot-systolic"></span>
                     </div>
                 </div>
-                <div class="vital-input" id="vi-diastolic">
-                    <label>Presión Diastólica (mmHg) <span class="vital-goal">Meta: &lt;70</span></label>
-                    <div class="number-input">
-                        <button class="num-btn" onclick="adjustValue('diastolic', -1)">−</button>
-                        <input type="number" id="diastolic" value="70" readonly>
-                        <button class="num-btn" onclick="adjustValue('diastolic', 1)">+</button>
+
+                <div class="vs-row" id="vi-diastolic">
+                    <div class="vs-label">
+                        <span class="vs-icon" style="background:#e3f2fd;color:#1565c0">🩸</span>
+                        <div>
+                            <div class="vs-name">Presión Diastólica</div>
+                            <div class="vs-goal">Meta: &lt;70 mmHg</div>
+                        </div>
+                    </div>
+                    <div class="vs-input-wrap">
+                        <input type="number" id="diastolic" class="vs-input" value="70"
+                               inputmode="numeric" oninput="checkVitalsAlert()" placeholder="--">
                         <span class="vital-dot" id="dot-diastolic"></span>
                     </div>
                 </div>
-                <div class="vital-input" id="vi-heart_rate">
-                    <label>Frecuencia Cardíaca (lpm) <span class="vital-goal">Meta: 60–100</span></label>
-                    <div class="number-input">
-                        <button class="num-btn" onclick="adjustValue('heart_rate', -1)">−</button>
-                        <input type="number" id="heart_rate" value="72" readonly>
-                        <button class="num-btn" onclick="adjustValue('heart_rate', 1)">+</button>
+
+                <div class="vs-row" id="vi-heart_rate">
+                    <div class="vs-label">
+                        <span class="vs-icon" style="background:#fff3e0;color:#e65100">💓</span>
+                        <div>
+                            <div class="vs-name">Frecuencia Cardíaca</div>
+                            <div class="vs-goal">Meta: 60–100 lpm</div>
+                        </div>
+                    </div>
+                    <div class="vs-input-wrap">
+                        <input type="number" id="heart_rate" class="vs-input" value="72"
+                               inputmode="numeric" oninput="checkVitalsAlert()" placeholder="--">
                         <span class="vital-dot" id="dot-heart_rate"></span>
                     </div>
                 </div>
-                <div class="vital-input" id="vi-glucose_pre">
-                    <label>Glucosa Preprandial (mg/dL) <span class="vital-goal">Meta: &lt;100</span></label>
-                    <div class="number-input">
-                        <button class="num-btn" onclick="adjustValue('glucose_pre', -1)">−</button>
-                        <input type="number" id="glucose_pre" value="100" readonly>
-                        <button class="num-btn" onclick="adjustValue('glucose_pre', 1)">+</button>
+
+                <div class="vs-row" id="vi-glucose_pre">
+                    <div class="vs-label">
+                        <span class="vs-icon" style="background:#e8f5e9;color:#2e7d32">🩺</span>
+                        <div>
+                            <div class="vs-name">Glucosa Preprandial</div>
+                            <div class="vs-goal">Meta: &lt;100 mg/dL</div>
+                        </div>
+                    </div>
+                    <div class="vs-input-wrap">
+                        <input type="number" id="glucose_pre" class="vs-input" value="100"
+                               inputmode="numeric" oninput="checkVitalsAlert()" placeholder="--">
                         <span class="vital-dot" id="dot-glucose_pre"></span>
                     </div>
                 </div>
-                <div class="vital-input" id="vi-glucose_post">
-                    <label>Glucosa Postprandial (mg/dL) <span class="vital-goal">Meta: &lt;180</span></label>
-                    <div class="number-input">
-                        <button class="num-btn" onclick="adjustValue('glucose_post', -1)">−</button>
-                        <input type="number" id="glucose_post" value="140" readonly>
-                        <button class="num-btn" onclick="adjustValue('glucose_post', 1)">+</button>
+
+                <div class="vs-row" id="vi-glucose_post">
+                    <div class="vs-label">
+                        <span class="vs-icon" style="background:#f3e5f5;color:#7b1fa2">🔬</span>
+                        <div>
+                            <div class="vs-name">Glucosa Postprandial</div>
+                            <div class="vs-goal">Meta: &lt;180 mg/dL</div>
+                        </div>
+                    </div>
+                    <div class="vs-input-wrap">
+                        <input type="number" id="glucose_post" class="vs-input" value="140"
+                               inputmode="numeric" oninput="checkVitalsAlert()" placeholder="--">
                         <span class="vital-dot" id="dot-glucose_post"></span>
                     </div>
                 </div>
+
             </div>
+
             <div class="alert-box" id="vitals-alert" style="display:none;">
                 ⚠️ <span id="alert-message"></span>
             </div>
@@ -186,7 +219,238 @@
             <div class="status-box" id="nutrition-status" style="display:none;"></div>
         </section>
 
-        <!-- 5. Registro de Propósito y Logros -->
+        <!-- 5. Guía Nutricional del Protocolo -->
+        <section class="module" id="nutrition-guide-module">
+            <div class="module-header">
+                <span class="icon">📖</span>
+                <h2>Guía Nutricional</h2>
+            </div>
+            <p class="module-desc">Protocolo Integral Post-Infarto Geriátrico — Dr. Julio Castañeda Sánchez</p>
+
+            <!-- Acordeón 1: Tabla de Proteínas -->
+            <details class="guide-accordion">
+                <summary class="guide-summary">📊 Tabla de Alimentos y Aporte Proteico</summary>
+                <div class="guide-body">
+                    <p class="guide-note">Meta: 0.8 – 1.0 g de proteína por kilo de peso ideal al día. La <strong>calidad</strong> es más importante que la cantidad bruta.</p>
+                    <div class="proto-table-wrap">
+                        <table class="proto-table">
+                            <thead>
+                                <tr><th>Alimento</th><th>Porción</th><th>Proteína</th><th>Beneficio clínico</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr class="row-priority"><td>🥚 Clara de huevo</td><td>100g (~3 claras)</td><td><strong>11 g</strong></td><td>⭐ Estándar de oro. Mínimo residuo renal</td></tr>
+                                <tr class="row-priority"><td>🥚 Huevo entero</td><td>1 pieza (50g)</td><td><strong>6.5 g</strong></td><td>Máxima biodisponibilidad. Moderar si hay colesterol</td></tr>
+                                <tr><td>🐟 Salmón fresco</td><td>100g cocido</td><td><strong>22 g</strong></td><td>🫀 Omega-3: reduce inflamación vascular</td></tr>
+                                <tr><td>🐟 Sardinas en agua</td><td>100g cocido</td><td><strong>24 g</strong></td><td>🫀 Cardioprotector potente. Bajas en sodio</td></tr>
+                                <tr><td>🐟 Atún en agua</td><td>100g (1 lata)</td><td><strong>23 g</strong></td><td>🫀 Alta proteína, bajo en grasa. Fácil acceso</td></tr>
+                                <tr><td>🐠 Mojarra / Tilapia</td><td>100g cocido</td><td><strong>21 g</strong></td><td>🫘 Fácil digestión. Bajo residuo renal. Disponible en Taxco</td></tr>
+                                <tr><td>🐠 Mero / Róbalo / Bacalao</td><td>100g cocido</td><td><strong>21 g</strong></td><td>🫘 Alta digestibilidad. Sin sal añadida</td></tr>
+                                <tr><td>🍗 Pechuga de pollo</td><td>100g cocido</td><td><strong>27 g</strong></td><td>✅ Carne magra. Solo hervida o plancha</td></tr>
+                                <tr><td>🍗 Pechuga de pavo</td><td>100g cocido</td><td><strong>29 g</strong></td><td>✅ Más magro que el pollo. Sin piel</td></tr>
+                                <tr class="row-vegetal"><td>🫘 Frijoles negros/pinto</td><td>½ taza</td><td><strong>7.5 g</strong></td><td>🌿 Reduce toxinas urémicas. Cambiar agua cocción</td></tr>
+                                <tr class="row-vegetal"><td>🫘 Lentejas</td><td>½ taza</td><td><strong>9 g</strong></td><td>🌿 Alcalinizante. Protege el riñón</td></tr>
+                                <tr class="row-vegetal"><td>🫘 Garbanzos</td><td>½ taza</td><td><strong>9 g</strong></td><td>🌿 Controla glucosa. Controlar por potasio</td></tr>
+                                <tr class="row-vegetal"><td>🧈 Tofu firme</td><td>100g</td><td><strong>15 g</strong></td><td>🌿 Sin colesterol. Sustituto de carne roja</td></tr>
+                                <tr><td>🌾 Quinoa</td><td>½ taza cocida</td><td><strong>4.4 g</strong></td><td>Aminoácidos completos. Bajo índice glucémico</td></tr>
+                                <tr><td>🥛 Leche descremada</td><td>1 taza (240ml)</td><td><strong>8 g</strong></td><td>Calcio + proteína. Verificar tolerancia a lactosa</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="forbidden-foods-block">
+                        <p class="fb-title">🚫 CONTRAINDICADOS — Eliminar de la dieta habitual</p>
+                        <div class="fb-grid">
+                            <span class="fb-item">🥩 Res / Puerco</span>
+                            <span class="fb-item">🌭 Salchichas / Chorizo</span>
+                            <span class="fb-item">🥓 Tocino / Longaniza</span>
+                            <span class="fb-item">🍗 Embutidos de pollo</span>
+                            <span class="fb-item">🍞 Pan blanco / dulce</span>
+                            <span class="fb-item">🥤 Refrescos / Jugos</span>
+                            <span class="fb-item">🍬 Azúcar / Piloncillo</span>
+                            <span class="fb-item">📦 Ultraprocesados</span>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Acordeón 2: Café -->
+            <details class="guide-accordion">
+                <summary class="guide-summary">☕ ¿Puede tomar café? — Reglas del Protocolo</summary>
+                <div class="guide-body">
+                    <div class="coffee-verdict">
+                        <span class="coffee-yes">✅ SÍ puede tomar café</span>
+                        <span class="coffee-rule">con reglas estrictas</span>
+                    </div>
+                    <div class="coffee-rules">
+                        <div class="coffee-rule-item">
+                            <span class="cr-icon">🚫</span>
+                            <div><strong>Sin azúcar</strong> — Solo estevia o eritritol si es necesario. El azúcar sabotea la protección cardiovascular de las estatinas.</div>
+                        </div>
+                        <div class="coffee-rule-item">
+                            <span class="cr-icon">🔢</span>
+                            <div><strong>1 a 2 tazas al día máximo</strong> — La cafeína en exceso eleva la presión arterial temporalmente.</div>
+                        </div>
+                        <div class="coffee-rule-item">
+                            <span class="cr-icon">⏰</span>
+                            <div><strong>Antes de las 4:00 PM</strong> — No interferir con el sueño. Un buen sueño reduce el cortisol que daña las arterias.</div>
+                        </div>
+                        <div class="coffee-rule-item">
+                            <span class="cr-icon">☕</span>
+                            <div><strong>Preferir café filtrado de papel</strong> — El café de olla tradicional: sin piloncillo. Solo negro o con leche descremada.</div>
+                        </div>
+                    </div>
+                    <p class="coffee-warn">⚠️ La cafeína excesiva agrava la Apnea del Sueño (AOS). Use el CPAP todas las noches para maximizar el efecto protector.</p>
+                </div>
+            </details>
+
+            <!-- Acordeón 3: Menú Semanal -->
+            <details class="guide-accordion">
+                <summary class="guide-summary">🗓️ Menú Semanal Sugerido — Adaptado a Taxco</summary>
+                <div class="guide-body">
+                    <p class="guide-note">Cocinar al vapor, asado, hervido o a la plancha. <strong>Nada frito.</strong> Usar aceite de oliva. Eliminar el salero — usar limón, ajo, orégano, epazote.</p>
+                    <div class="menu-week">
+
+                        <div class="menu-day">
+                            <div class="menu-day-label">Lunes</div>
+                            <div class="menu-meals">
+                                <div class="menu-meal"><span class="meal-icon">🌅</span><div><strong>Desayuno</strong><br>2 huevos revueltos con epazote y jitomate. 1 rebanada de pan integral. Café negro.</div></div>
+                                <div class="menu-meal"><span class="meal-icon">☀️</span><div><strong>Comida</strong><br>Mojarra a la talla (asada, sin freír) con ensalada de nopales y aguacate pequeño. ½ taza de arroz integral.</div></div>
+                                <div class="menu-meal"><span class="meal-icon">🌙</span><div><strong>Cena</strong><br>1 lata de atún en agua con lechuga y pepino. Limón, sin sal.</div></div>
+                            </div>
+                        </div>
+
+                        <div class="menu-day">
+                            <div class="menu-day-label">Martes</div>
+                            <div class="menu-meals">
+                                <div class="menu-meal"><span class="meal-icon">🌅</span><div><strong>Desayuno</strong><br>Claras de huevo (3) con espinacas salteadas en aceite de oliva. 1 fruta baja en azúcar (manzana verde o pera).</div></div>
+                                <div class="menu-meal"><span class="meal-icon">☀️</span><div><strong>Comida</strong><br>Pechuga de pollo deshebrada en caldo de verduras (calabacita, zanahoria, chayote). Sin sal — usar limón y orégano.</div></div>
+                                <div class="menu-meal"><span class="meal-icon">🌙</span><div><strong>Cena</strong><br>½ taza de frijoles negros machacados (sin chicharrón) con 1 huevo cocido.</div></div>
+                            </div>
+                        </div>
+
+                        <div class="menu-day">
+                            <div class="menu-day-label">Miércoles</div>
+                            <div class="menu-meals">
+                                <div class="menu-meal"><span class="meal-icon">🌅</span><div><strong>Desayuno</strong><br>Yogur griego natural (sin azúcar) con unas zarzamoras o fresas.</div></div>
+                                <div class="menu-meal"><span class="meal-icon">☀️</span><div><strong>Comida</strong><br>Sardinas guisadas con jitomate, cebolla y chile poblano (poco picante). Ensalada de lechuga y pepino.</div></div>
+                                <div class="menu-meal"><span class="meal-icon">🌙</span><div><strong>Cena</strong><br>Queso panela asado (60g) con nopalitos asados y limón.</div></div>
+                            </div>
+                        </div>
+
+                        <div class="menu-day">
+                            <div class="menu-day-label">Jueves</div>
+                            <div class="menu-meals">
+                                <div class="menu-meal"><span class="meal-icon">🌅</span><div><strong>Desayuno</strong><br>1 huevo entero + 2 claras revueltas. 1 tortilla de maíz pequeña. Café negro.</div></div>
+                                <div class="menu-meal"><span class="meal-icon">☀️</span><div><strong>Comida</strong><br>Lentejas guisadas con verduras (zanahoria, apio, calabacita). Acompañar con 100g de pescado blanco al vapor.</div></div>
+                                <div class="menu-meal"><span class="meal-icon">🌙</span><div><strong>Cena</strong><br>Ensalada de atún en agua con aguacate y mucho limón.</div></div>
+                            </div>
+                        </div>
+
+                        <div class="menu-day">
+                            <div class="menu-day-label">Viernes</div>
+                            <div class="menu-meals">
+                                <div class="menu-meal"><span class="meal-icon">🌅</span><div><strong>Desayuno</strong><br>Revuelto de huevo con champiñones y pimiento morrón. Aceite de oliva.</div></div>
+                                <div class="menu-meal"><span class="meal-icon">☀️</span><div><strong>Comida</strong><br>Pollo asado (sin piel) con comino y orégano. Calabacitas rellenas de queso panela.</div></div>
+                                <div class="menu-meal"><span class="meal-icon">🌙</span><div><strong>Cena</strong><br>1 taza de leche descremada tibia con 1 rebanada de pan integral tostado.</div></div>
+                            </div>
+                        </div>
+
+                        <div class="menu-day">
+                            <div class="menu-day-label">Sábado</div>
+                            <div class="menu-meals">
+                                <div class="menu-meal"><span class="meal-icon">🌅</span><div><strong>Desayuno</strong><br>2 huevos cocidos. 1 fruta baja en azúcar. Café negro antes de las 4 PM.</div></div>
+                                <div class="menu-meal"><span class="meal-icon">☀️</span><div><strong>Comida</strong><br>Tilapia o mojarra empapelada con verduras al vapor. ½ taza de quinoa.</div></div>
+                                <div class="menu-meal"><span class="meal-icon">🌙</span><div><strong>Cena</strong><br>Sopa de verduras ligera (sin crema) con trocitos de pollo deshebrado.</div></div>
+                            </div>
+                        </div>
+
+                        <div class="menu-day">
+                            <div class="menu-day-label">Domingo</div>
+                            <div class="menu-meals">
+                                <div class="menu-meal"><span class="meal-icon">🌅</span><div><strong>Desayuno</strong><br>Huevos ahogados en salsa de jitomate casera (sin aceite excesivo). 1 tortilla de maíz.</div></div>
+                                <div class="menu-meal"><span class="meal-icon">☀️</span><div><strong>Comida</strong><br>Trucha asada (disponible en zonas cercanas) o mojarra al horno con ensalada mixta de nopales.</div></div>
+                                <div class="menu-meal"><span class="meal-icon">🌙</span><div><strong>Cena</strong><br>Yogur griego natural o 2 claras de huevo revueltas con verdura de temporada.</div></div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="menu-tips">
+                        <p>💧 <strong>Agua:</strong> Hidratarse bien, pero respetar la restricción de líquidos si el nefrólogo la indicó.</p>
+                        <p>🧂 <strong>Sin sal:</strong> Usar limón, vinagre, ajo, cebolla, epazote, orégano para dar sabor.</p>
+                        <p>🫘 <strong>Frijoles:</strong> Lavar muy bien y cambiar el agua de cocción para reducir potasio y fósforo. No tomar el caldo espeso.</p>
+                        <p>💨 <strong>CPAP:</strong> Este menú solo funciona si usa su máquina CPAP todas las noches.</p>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <!-- 6. Rehabilitación y Fuerza -->
+        <section class="module" id="rehab-module">
+            <div class="module-header">
+                <span class="icon">💪</span>
+                <h2>Rehabilitación y Fuerza</h2>
+            </div>
+            <p class="module-desc">Vencer la sarcopenia — entrenamiento seguro para el corazón</p>
+
+            <!-- Acordeón educativo -->
+            <div class="rehab-accordion" id="rehab-education">
+
+                <article class="rehab-item">
+                    <button class="rehab-header" aria-expanded="false" aria-controls="rehab-c1" id="rehab-b1">
+                        <span>🦺 El poder de las bandas elásticas</span>
+                        <span class="rehab-icon" aria-hidden="true">＋</span>
+                    </button>
+                    <div id="rehab-c1" class="rehab-content">
+                        <p>Para combatir la pérdida de músculo (sarcopenia), el entrenamiento de resistencia es el tratamiento más eficiente. Los estudios confirman que el uso de <strong>bandas elásticas</strong> mejora significativamente la fuerza, la velocidad al caminar y la masa muscular en adultos mayores. Es seguro, económico y se puede hacer en casa.</p>
+                    </div>
+                </article>
+
+                <article class="rehab-item">
+                    <button class="rehab-header" aria-expanded="false" aria-controls="rehab-c2" id="rehab-b2">
+                        <span>🫀 Proteger el corazón al hacer fuerza</span>
+                        <span class="rehab-icon" aria-hidden="true">＋</span>
+                    </button>
+                    <div id="rehab-c2" class="rehab-content">
+                        <p>Es fundamental <strong>exhalar por la boca durante el esfuerzo</strong> y nunca aguantar la respiración (evitar la maniobra de Valsalva). Esto minimiza los picos repentinos de presión arterial y reduce la carga sobre el corazón y el músculo cardíaco debilitado.</p>
+                    </div>
+                </article>
+
+                <article class="rehab-item">
+                    <button class="rehab-header" aria-expanded="false" aria-controls="rehab-c3" id="rehab-b3">
+                        <span>🚲 Cardio seguro y sin impacto</span>
+                        <span class="rehab-icon" aria-hidden="true">＋</span>
+                    </button>
+                    <div id="rehab-c3" class="rehab-content">
+                        <p>El uso de una <strong>bicicleta estática</strong> es una de las vías más seguras y efectivas para mantener la capacidad cardiovascular, oxigenación y movilidad articular, eliminando el riesgo de caídas o desgaste articular severo que conllevan otras actividades.</p>
+                    </div>
+                </article>
+
+                <article class="rehab-item">
+                    <button class="rehab-header" aria-expanded="false" aria-controls="rehab-c4" id="rehab-b4">
+                        <span>🪑 Romper el sedentarismo</span>
+                        <span class="rehab-icon" aria-hidden="true">＋</span>
+                    </button>
+                    <div id="rehab-c4" class="rehab-content">
+                        <p>Permanecer sentado por tiempos prolongados aumenta el tejido adiposo alrededor del corazón. La clave es <strong>levantarse y moverse cada 30–40 minutos</strong>. Las guías clínicas recomiendan combinar esto con ejercicios de fuerza al menos dos días a la semana.</p>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Checklist diario -->
+            <div class="rehab-checklist-wrap">
+                <p class="rehab-checklist-title">✅ Checklist Diario — Rehabilitación</p>
+                <div class="rehab-checklist" id="rehab-checklist"></div>
+                <div class="rehab-success" id="rehab-success" role="alert" aria-live="polite" aria-hidden="true">
+                    <span>🏆</span>
+                    <div>
+                        <strong>¡Objetivos del día completados!</strong><br>
+                        <span>Su corazón y sus músculos se lo agradecen.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Registro de Propósito y Logros -->
         <section class="module" id="purpose-module">
             <div class="module-header">
                 <span class="icon">🌟</span>
@@ -278,6 +542,13 @@
                 </div>
             </div>
 
+            <!-- Aviso alimentos prohibidos -->
+            <div class="modal-forbidden-box">
+                <p class="forbidden-title">🚫 EVITAR SIEMPRE — Carnes Rojas y Procesados</p>
+                <p class="forbidden-desc">Res, cerdo, embutidos, chorizo, salchichas, tocino, jamón industrial, frituras. Contienen fósforo inorgánico y aminoácidos azufrados que aceleran el daño renal y cardíaco.</p>
+                <p class="forbidden-sugar">🍬 Eliminar: azúcar, pan blanco, refrescos, jugos, dulces, ultraprocesados.</p>
+            </div>
+
             <!-- Tabs -->
             <div class="modal-tabs">
                 <button class="modal-tab active" id="tab-foods" onclick="switchTab('foods')">📋 Alimentos</button>
@@ -296,15 +567,15 @@
                     <div class="food-grid" id="grid-Pescados"></div>
                 </div>
                 <div class="food-category" id="cat-Aves">
-                    <h3 class="cat-title">🍗 Aves</h3>
+                    <h3 class="cat-title">🍗 Aves (Carne Blanca)</h3>
                     <div class="food-grid" id="grid-Aves"></div>
                 </div>
                 <div class="food-category" id="cat-Vegetal">
-                    <h3 class="cat-title">🌿 Proteína Vegetal</h3>
+                    <h3 class="cat-title">🌿 Proteína Vegetal y Leguminosas</h3>
                     <div class="food-grid" id="grid-Vegetal"></div>
                 </div>
                 <div class="food-category" id="cat-Granos">
-                    <h3 class="cat-title">🌾 Granos y Semillas</h3>
+                    <h3 class="cat-title">🌾 Granos, Semillas y Lácteos</h3>
                     <div class="food-grid" id="grid-Granos"></div>
                 </div>
             </div>

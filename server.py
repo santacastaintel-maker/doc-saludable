@@ -6,7 +6,12 @@ from datetime import datetime
 
 app = Flask(__name__, static_folder='static', template_folder='templates')
 CORS(app)
-DB_PATH = 'cuidado_geriatrico.db'
+
+# En producción (Render) usa /tmp para la DB; en local usa la carpeta del proyecto
+if os.environ.get('RENDER'):
+    DB_PATH = '/tmp/cuidado_geriatrico.db'
+else:
+    DB_PATH = os.path.join(os.path.dirname(__file__), 'cuidado_geriatrico.db')
 
 def init_db():
     conn = sqlite3.connect(DB_PATH)
@@ -353,7 +358,9 @@ def history():
         'protein_total': protein_total,
     })
 
+# Inicializar DB al arrancar (necesario para gunicorn en producción)
+init_db()
+
 if __name__ == '__main__':
-    init_db()
     port = int(os.environ.get('PORT', 5000))
     app.run(host='0.0.0.0', port=port, debug=True)

@@ -5,18 +5,35 @@ let nutritionData = { protein: 0, olive: 0 };
 let selectedPurpose = '';
 const PROTEIN_GOAL = 60; // gramos diarios objetivo
 
-// Catálogo de alimentos protéicos
+// Catálogo de alimentos protéicos — Protocolo Integral Post-Infarto Geriátrico
+// Prioridad: Huevo > Pescado > Aves > Proteína Vegetal | Carnes rojas: CONTRAINDICADAS
 const PROTEIN_FOODS = [
-  { id:'prot_001', nombre:'Clara de huevo (cocida)', categoria:'Huevo', porcion_estandar:'100g (aprox. 3 claras)', gramos_proteina_por_porcion:11.0, nota_salud:'Estándar de oro. Máxima absorción muscular con mínima carga de toxinas para el riñón.' },
-  { id:'prot_002', nombre:'Huevo entero (cocido)', categoria:'Huevo', porcion_estandar:'1 pieza grande (50g)', gramos_proteina_por_porcion:6.3, nota_salud:'Alto valor biológico. Consumir según las indicaciones de colesterol total.' },
-  { id:'prot_003', nombre:'Salmón fresco (Pescado azul)', categoria:'Pescados y Mariscos', porcion_estandar:'100g', gramos_proteina_por_porcion:20.0, nota_salud:'Rico en Omega-3. Protege las arterias del corazón, reduce la inflamación y cuida el endotelio.' },
-  { id:'prot_004', nombre:'Sardinas en agua (Pescado azul)', categoria:'Pescados y Mariscos', porcion_estandar:'100g', gramos_proteina_por_porcion:24.0, nota_salud:'Excelente fuente de proteína y grasas saludables cardioprotectoras. Cuidar que sean bajas en sodio.' },
-  { id:'prot_005', nombre:'Filete de pescado blanco (Mero, Róbalo, Tilapia)', categoria:'Pescados y Mariscos', porcion_estandar:'100g', gramos_proteina_por_porcion:19.0, nota_salud:'Muy fácil digestión para el estómago y muy baja carga de desechos renales.' },
-  { id:'prot_006', nombre:'Pechuga de pollo (sin piel)', categoria:'Aves (Carne Blanca)', porcion_estandar:'100g', gramos_proteina_por_porcion:31.0, nota_salud:'Carne magra segura si se consume hervida o a la plancha. Evitar procesados o embutidos de pollo.' },
-  { id:'prot_007', nombre:'Lentejas (cocidas)', categoria:'Proteína Vegetal (Leguminosas)', porcion_estandar:'100g (media taza)', gramos_proteina_por_porcion:9.0, nota_salud:'Proteína vegetal alcalinizante. Ayuda a reducir el daño endotelial y no sobrecarga el riñón.' },
-  { id:'prot_008', nombre:'Garbanzos (cocidos)', categoria:'Proteína Vegetal (Leguminosas)', porcion_estandar:'100g (media taza)', gramos_proteina_por_porcion:9.0, nota_salud:'Aportan fibra que ayuda a controlar la glucosa en la sangre de forma estable.' },
-  { id:'prot_009', nombre:'Tofu (Firme)', categoria:'Proteína Vegetal', porcion_estandar:'100g', gramos_proteina_por_porcion:15.0, nota_salud:'Sustituto perfecto de la carne, sin grasas saturadas perjudiciales para el corazón.' },
-  { id:'prot_010', nombre:'Quinoa (cocida)', categoria:'Granos y Semillas', porcion_estandar:'100g', gramos_proteina_por_porcion:4.4, nota_salud:'Contiene todos los aminoácidos esenciales y es de muy bajo índice glucémico.' },
+  // ── HUEVO (Estándar de oro según el protocolo) ──
+  { id:'prot_001', nombre:'Clara de huevo (cocida)', categoria:'Huevo', porcion_estandar:'100g (aprox. 3 claras)', gramos_proteina_por_porcion:11.0, nota_salud:'⭐ ESTÁNDAR DE ORO. Máxima biodisponibilidad, bajo residuo nitrogenado. Protege el riñón mientras alimenta el músculo.' },
+  { id:'prot_002', nombre:'Huevo entero (cocido)', categoria:'Huevo', porcion_estandar:'1 pieza grande (50g)', gramos_proteina_por_porcion:6.5, nota_salud:'Alto valor biológico. Excelente para desayuno. Consumir con moderación si hay colesterol alto.' },
+
+  // ── PESCADOS AZULES (Omega-3 cardioprotector) ──
+  { id:'prot_003', nombre:'Salmón fresco', categoria:'Pescados y Mariscos', porcion_estandar:'100g (cocido)', gramos_proteina_por_porcion:22.0, nota_salud:'🫀 Rico en Omega-3 (EPA/DHA). Reduce inflamación vascular, protege el riñón y estabiliza la placa arterial.' },
+  { id:'prot_004', nombre:'Sardinas en agua', categoria:'Pescados y Mariscos', porcion_estandar:'100g (cocido)', gramos_proteina_por_porcion:24.0, nota_salud:'🫀 Antiinflamatorio vascular potente. Buscar bajas en sodio. Opción económica y muy completa.' },
+  { id:'prot_005', nombre:'Atún en agua', categoria:'Pescados y Mariscos', porcion_estandar:'100g (1 lata chica)', gramos_proteina_por_porcion:23.0, nota_salud:'🫀 Alta proteína, bajo en grasa. Preferir en agua, no en aceite. Fácil de preparar en Taxco.' },
+
+  // ── PESCADOS BLANCOS (Alta digestibilidad, bajo residuo renal) ──
+  { id:'prot_006', nombre:'Mojarra / Tilapia (filete)', categoria:'Pescados y Mariscos', porcion_estandar:'100g (cocido)', gramos_proteina_por_porcion:21.0, nota_salud:'🫘 Muy fácil digestión y mínima carga de toxinas renales. Ideal a la talla o al horno. Disponible en Taxco.' },
+  { id:'prot_007', nombre:'Filete de pescado blanco (Mero, Róbalo, Bacalao)', categoria:'Pescados y Mariscos', porcion_estandar:'100g (cocido)', gramos_proteina_por_porcion:21.0, nota_salud:'🫘 Alta digestibilidad. Baja carga de desechos renales. Preparar al vapor o asado, sin sal añadida.' },
+
+  // ── AVES (Carne magra segura) ──
+  { id:'prot_008', nombre:'Pechuga de pollo (sin piel)', categoria:'Aves (Carne Blanca)', porcion_estandar:'100g (cocido)', gramos_proteina_por_porcion:27.0, nota_salud:'✅ Carne magra de alto valor biológico. Hervida o a la plancha. Evitar embutidos o procesados de pollo.' },
+  { id:'prot_009', nombre:'Pechuga de pavo (sin piel)', categoria:'Aves (Carne Blanca)', porcion_estandar:'100g (cocido)', gramos_proteina_por_porcion:29.0, nota_salud:'✅ Más magro que el pollo. Excelente para complementar si hay restricción calórica o de grasa.' },
+
+  // ── PROTEÍNAS VEGETALES (Alcalinizantes, protegen el riñón) ──
+  { id:'prot_010', nombre:'Frijoles negros / pinto (cocidos)', categoria:'Proteína Vegetal (Leguminosas)', porcion_estandar:'½ taza (cocidos)', gramos_proteina_por_porcion:7.5, nota_salud:'🌿 Reduce toxinas urémicas como el indoxil sulfato. Lavar bien y cambiar el agua de cocción para bajar potasio.' },
+  { id:'prot_011', nombre:'Lentejas (cocidas)', categoria:'Proteína Vegetal (Leguminosas)', porcion_estandar:'½ taza (cocidos)', gramos_proteina_por_porcion:9.0, nota_salud:'🌿 Alcalinizante natural. Mejora la salud intestinal y reduce la carga ácida sobre el riñón.' },
+  { id:'prot_012', nombre:'Garbanzos (cocidos)', categoria:'Proteína Vegetal (Leguminosas)', porcion_estandar:'½ taza (cocidos)', gramos_proteina_por_porcion:9.0, nota_salud:'🌿 Fibra que controla la glucosa de forma estable. Controlar porción por aporte de potasio.' },
+  { id:'prot_013', nombre:'Tofu firme', categoria:'Proteína Vegetal (Leguminosas)', porcion_estandar:'100g', gramos_proteina_por_porcion:15.0, nota_salud:'🌿 Sustituto excelente de carne. Sin grasas saturadas que dañen el corazón. Cero colesterol.' },
+
+  // ── GRANOS Y LÁCTEOS ──
+  { id:'prot_014', nombre:'Quinoa (cocida)', categoria:'Granos y Semillas', porcion_estandar:'½ taza (cocida)', gramos_proteina_por_porcion:4.4, nota_salud:'🌾 Contiene todos los aminoácidos esenciales. Muy bajo índice glucémico. Mejor opción que arroz blanco.' },
+  { id:'prot_015', nombre:'Leche descremada', categoria:'Granos y Semillas', porcion_estandar:'1 taza (240ml)', gramos_proteina_por_porcion:8.0, nota_salud:'🥛 Fuente líquida de calcio y proteína. Verificar tolerancia a lactosa. Preferir sin azúcar añadida.' },
 ];
 
 // Estado del modal de proteína
@@ -28,7 +45,33 @@ let currentMeds = [];
 let alarmInterval = null;
 let audioCtx = null;
 let isAlarmRinging = false;
-let lastTriggeredAlarm = ''; // e.g. "2026-07-19-Mañana"
+let lastTriggeredAlarms = new Set(); // Keys: "YYYY-MM-DD-HH:MM" per slot
+
+// Horarios por defecto según la periodicidad del medicamento
+const DEFAULT_MED_TIMES = {
+    'Mañana':     '08:00',
+    'Mediodía':   '12:00',
+    'Noche':      '20:00',
+    'Cada 24 hr': '08:00',
+};
+
+// Helpers para horas personalizadas (persisten en localStorage)
+function getMedCustomTimes() {
+    try { return JSON.parse(localStorage.getItem('medCustomTimes')) || {}; }
+    catch { return {}; }
+}
+
+function saveMedCustomTime(medId, timeValue) {
+    const times = getMedCustomTimes();
+    times[medId] = timeValue;
+    localStorage.setItem('medCustomTimes', JSON.stringify(times));
+    // Confirmar visualmente
+    const input = document.querySelector(`input[data-med-id="${medId}"]`);
+    if (input) {
+        input.style.borderColor = 'var(--success)';
+        setTimeout(() => { input.style.borderColor = ''; }, 1500);
+    }
+}
 
 // Inicialización
 document.addEventListener('DOMContentLoaded', function() {
@@ -36,6 +79,8 @@ document.addEventListener('DOMContentLoaded', function() {
     loadAllData();
     buildFoodGrid();
     checkNotificationBanner();
+    initRehabAccordion();
+    initRehabChecklist();
     // Revisa la alarma de medicamentos cada 15 segundos
     setInterval(checkAlarmScheduler, 15000);
 });
@@ -136,12 +181,18 @@ function checkVitalsAlert() {
     const glucosePre  = parseInt(document.getElementById('glucose_pre').value) || 0;
     const glucosePost = parseInt(document.getElementById('glucose_post').value)|| 0;
 
-    // Helper: set color state on a vital field
+    // Set color state on the simple input + dot
     function setVitalState(inputId, isOk) {
-        const wrap = document.getElementById(inputId).closest('.number-input');
-        const dot  = document.getElementById('dot-' + inputId);
-        if (wrap) { wrap.classList.toggle('vital-ok', isOk); wrap.classList.toggle('vital-warn', !isOk); }
-        if (dot)  { dot.classList.toggle('ok', isOk);  dot.classList.toggle('warn', !isOk); }
+        const input = document.getElementById(inputId);
+        const dot   = document.getElementById('dot-' + inputId);
+        if (input) {
+            input.classList.toggle('vs-ok',   isOk);
+            input.classList.toggle('vs-warn', !isOk);
+        }
+        if (dot) {
+            dot.classList.toggle('ok',   isOk);
+            dot.classList.toggle('warn', !isOk);
+        }
     }
 
     const systolicOk    = systolic > 0    && systolic < 120;
@@ -246,17 +297,29 @@ async function loadMedications() {
 
 function renderMedications(data) {
     const container = document.getElementById('meds-list');
-    container.innerHTML = data.map(med => `
+    const savedTimes = getMedCustomTimes();
+    container.innerHTML = data.map(med => {
+        const defaultTime = DEFAULT_MED_TIMES[med.time_of_day] || '08:00';
+        const customTime  = savedTimes[med.id] || defaultTime;
+        return `
         <div class="med-card ${med.taken ? 'taken' : ''}" id="med-${med.id}">
             <div class="med-info">
                 <h3>${med.name}</h3>
                 <p>${med.dose} — ${med.time_of_day}</p>
+                <div class="med-time-row">
+                    <span class="med-time-label">⏰ Alarma:</span>
+                    <input type="time" class="med-time-input"
+                           value="${customTime}"
+                           data-med-id="${med.id}"
+                           onchange="saveMedCustomTime(${med.id}, this.value)"
+                           title="Toca para cambiar la hora de esta alarma">
+                </div>
             </div>
             <button class="med-toggle" onclick="toggleMedication(${med.id}, ${!med.taken})">
                 ${med.taken ? '✓' : '○'}
             </button>
-        </div>
-    `).join('');
+        </div>`;
+    }).join('');
 }
 
 async function toggleMedication(id, taken) {
@@ -872,64 +935,56 @@ function stopAlarmSound() {
 
 function checkAlarmScheduler() {
     const now = new Date();
-    const hrs = now.getHours();
-    const mins = now.getMinutes();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const currentTime = `${hh}:${mm}`;
     const todayStr = now.toISOString().split('T')[0];
-    
-    let targetTimeOfDay = '';
-    let label = '';
-    
-    // Alarma mañana: 8:00 AM (08:00)
-    // Alarma mediodía: 12:00 PM (12:00)
-    // Alarma noche: 8:00 PM (20:00)
-    if (hrs === 8 && mins === 0) {
-        targetTimeOfDay = 'Mañana';
-        label = 'Mañana (8:00 AM)';
-    } else if (hrs === 12 && mins === 0) {
-        targetTimeOfDay = 'Mediodía';
-        label = 'Mediodía (12:00 PM)';
-    } else if (hrs === 20 && mins === 0) {
-        targetTimeOfDay = 'Noche';
-        label = 'Noche (8:00 PM)';
-    }
-    
-    if (!targetTimeOfDay) return;
-    
-    const triggerKey = `${todayStr}-${targetTimeOfDay}`;
-    if (lastTriggeredAlarm === triggerKey) return; // already fired this minute
-    
-    lastTriggeredAlarm = triggerKey;
-    triggerAlarm(targetTimeOfDay, label);
+
+    const savedTimes = getMedCustomTimes();
+
+    // Agrupar medicamentos que disparan en este minuto y no han sido tomados
+    const dueMeds = currentMeds.filter(med => {
+        if (med.taken) return false;
+        const defaultTime = DEFAULT_MED_TIMES[med.time_of_day] || '08:00';
+        const customTime  = savedTimes[med.id] || defaultTime;
+        return customTime === currentTime;
+    });
+
+    if (dueMeds.length === 0) return;
+
+    // Evitar re-disparar en el mismo minuto para este slot
+    const triggerKey = `${todayStr}-${currentTime}`;
+    if (lastTriggeredAlarms.has(triggerKey)) return;
+    lastTriggeredAlarms.add(triggerKey);
+
+    // Generar etiqueta de hora legible (ej. "8:00 AM")
+    const h = now.getHours();
+    const period = h < 12 ? 'AM' : 'PM';
+    const h12 = h === 0 ? 12 : h > 12 ? h - 12 : h;
+    const label = `${h12}:${mm} ${period}`;
+
+    triggerAlarmForMeds(dueMeds, label);
 }
 
-function triggerAlarm(timeOfDay, label) {
-    let targetMeds = [];
-    if (timeOfDay === 'Mañana') {
-        targetMeds = currentMeds.filter(m => (m.time_of_day === 'Mañana' || m.time_of_day === 'Cada 24 hr') && !m.taken);
-    } else if (timeOfDay === 'Mediodía') {
-        targetMeds = currentMeds.filter(m => m.time_of_day === 'Mediodía' && !m.taken);
-    } else if (timeOfDay === 'Noche') {
-        targetMeds = currentMeds.filter(m => m.time_of_day === 'Noche' && !m.taken);
-    }
-    
-    // Si no hay medicamentos pendientes, no suena
-    if (targetMeds.length === 0) {
-        console.log(`Todos los medicamentos de la ${timeOfDay} ya fueron tomados.`);
-        return;
-    }
-    
-    // Mostrar overlay
+function triggerAlarmForMeds(meds, label) {
+    if (!meds || meds.length === 0) return;
+
     document.getElementById('alarm-time-tag').textContent = label;
     const listEl = document.getElementById('alarm-meds-list');
-    listEl.innerHTML = targetMeds.map(m => `<li><strong>${m.name}</strong> — ${m.dose}</li>`).join('');
+    listEl.innerHTML = meds.map(m => `<li><strong>${m.name}</strong> — ${m.dose}</li>`).join('');
     document.getElementById('alarm-overlay').style.display = 'flex';
-    
-    // Enviar notificación de sistema
-    const medNames = targetMeds.map(m => m.name).join(', ');
-    sendBrowserNotification("⏰ HORA DE MEDICAMENTOS", `Falta tomar: ${medNames}`);
-    
-    // Iniciar alarma sonora
+
+    const medNames = meds.map(m => m.name).join(', ');
+    sendBrowserNotification('⏰ HORA DE MEDICAMENTOS', `Falta tomar: ${medNames}`);
     startAlarmSound();
+}
+
+// Mantener para compatibilidad con testAlarmSound
+function triggerAlarm(timeOfDay, label) {
+    let targetMeds = currentMeds.filter(m => !m.taken &&
+        (m.time_of_day === timeOfDay || timeOfDay === 'Mañana' && m.time_of_day === 'Cada 24 hr'));
+    if (targetMeds.length === 0) targetMeds = currentMeds.filter(m => !m.taken);
+    triggerAlarmForMeds(targetMeds.length > 0 ? targetMeds : currentMeds, label);
 }
 
 function dismissAlarm() {
@@ -938,19 +993,14 @@ function dismissAlarm() {
 }
 
 function testAlarmSound() {
-    // Solicitar permiso
     requestNotificationPermission();
-    
-    // Si la lista de medicamentos está vacía, rellenar de prueba
     if (currentMeds.length === 0) {
         currentMeds = [
-            { name: 'Clopidogrel', dose: '1 tableta', time_of_day: 'Mañana', taken: false },
-            { name: 'Telmisartán', dose: '1 tableta', time_of_day: 'Cada 24 hr', taken: false }
+            { id: 99, name: 'Clopidogrel', dose: '1 tableta', time_of_day: 'Mañana', taken: false },
+            { id: 98, name: 'Telmisartán', dose: '1 tableta', time_of_day: 'Cada 24 hr', taken: false }
         ];
     }
-    
-    // Disparar alarma de prueba
-    triggerAlarm('Mañana', 'PRUEBA DE ALARMA (Simulación)');
+    triggerAlarmForMeds(currentMeds.filter(m => !m.taken).slice(0, 3), 'PRUEBA DE ALARMA ⏰');
 }
 
 // ==================== TRENDS AND GRAPHING ====================
@@ -1158,4 +1208,85 @@ function renderTrendsCharts(data) {
     }
 }
 
+
+// ==================== REHABILITACIÓN Y FUERZA ====================
+
+const REHAB_TASKS = [
+    { id: 'rehab-1', text: 'Me levanté y me moví al menos 3 min cada 40 minutos.' },
+    { id: 'rehab-2', text: '15 min de bicicleta estática a ritmo suave y constante.' },
+    { id: 'rehab-3', text: 'Realicé mis ejercicios con banda elástica ligera.' },
+    { id: 'rehab-4', text: 'Exhalé el aire en cada esfuerzo — sin aguantar la respiración. ✓ Corazón protegido.' },
+];
+
+function initRehabAccordion() {
+    const headers = document.querySelectorAll('.rehab-header');
+    headers.forEach(header => {
+        header.addEventListener('click', () => {
+            const isExpanded = header.getAttribute('aria-expanded') === 'true';
+            // Cerrar todos
+            headers.forEach(h => {
+                h.setAttribute('aria-expanded', 'false');
+                const c = document.getElementById(h.getAttribute('aria-controls'));
+                if (c) c.style.maxHeight = null;
+                const icon = h.querySelector('.rehab-icon');
+                if (icon) icon.style.transform = '';
+            });
+            // Abrir el actual si estaba cerrado
+            if (!isExpanded) {
+                header.setAttribute('aria-expanded', 'true');
+                const content = document.getElementById(header.getAttribute('aria-controls'));
+                if (content) content.style.maxHeight = content.scrollHeight + 'px';
+                const icon = header.querySelector('.rehab-icon');
+                if (icon) icon.style.transform = 'rotate(45deg)';
+            }
+        });
+    });
+}
+
+function initRehabChecklist() {
+    const container = document.getElementById('rehab-checklist');
+    if (!container) return;
+
+    // Reset de 24 horas basado en fecha (YYYY-MM-DD)
+    const todayKey = new Date().toISOString().split('T')[0];
+    const storedDay = localStorage.getItem('rehabChecklistDay');
+    if (storedDay !== todayKey) {
+        localStorage.removeItem('rehabChecklistState');
+        localStorage.setItem('rehabChecklistDay', todayKey);
+    }
+
+    const savedState = JSON.parse(localStorage.getItem('rehabChecklistState')) || {};
+
+    container.innerHTML = '';
+    REHAB_TASKS.forEach(task => {
+        const isChecked = !!savedState[task.id];
+        const label = document.createElement('label');
+        label.className = 'rehab-task-label' + (isChecked ? ' rehab-done' : '');
+        label.innerHTML = `
+            <input type="checkbox" id="${task.id}" ${isChecked ? 'checked' : ''} style="opacity:0;position:absolute;width:0;height:0;">
+            <span class="rehab-checkbox" aria-hidden="true"></span>
+            <span class="rehab-task-text">${task.text}</span>
+        `;
+        container.appendChild(label);
+
+        label.querySelector('input').addEventListener('change', e => {
+            const state = JSON.parse(localStorage.getItem('rehabChecklistState')) || {};
+            state[task.id] = e.target.checked;
+            localStorage.setItem('rehabChecklistState', JSON.stringify(state));
+            label.classList.toggle('rehab-done', e.target.checked);
+            checkRehabCompletion();
+        });
+    });
+
+    checkRehabCompletion();
+}
+
+function checkRehabCompletion() {
+    const inputs = document.querySelectorAll('#rehab-checklist input[type="checkbox"]');
+    const successEl = document.getElementById('rehab-success');
+    if (!successEl || inputs.length === 0) return;
+    const allDone = Array.from(inputs).every(i => i.checked);
+    successEl.classList.toggle('rehab-success-visible', allDone);
+    successEl.setAttribute('aria-hidden', allDone ? 'false' : 'true');
+}
 
